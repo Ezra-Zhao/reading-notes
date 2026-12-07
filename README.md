@@ -25,7 +25,7 @@ source material for articles and animated short videos.
 - `atomic-habits/` —— 《原子习惯》（James Clear）读书笔记，拆书主队列第 4 本（2026-11-28 起）
 - `zero-to-one/` —— 《从 0 到 1》（Peter Thiel 与 Blake Masters）读书笔记，拆书主队列第 5 本（2026-11-30 起，源文件经 Ezra 拍板自搜书站取用，扫描版逐页读图拆解；2026-12-02 全书 16 篇拆完）
 - `intelligent-investor/` —— 《聪明的投资者》（Benjamin Graham）读书笔记，拆书主队列第 9 本（2026-12-02 起，2026-12-03 全书 17 篇拆完收官；队列第 6–8 本待源跳过后接续；源文件经 Ezra 拍板自搜书站取用）
-- `behind-the-cloud/` —— 《Behind the Cloud》（Marc Benioff 与 Carlye Adler）读书笔记，拆书主队列第 11 本（2026-12-03 起，已拆至 Play #107，断点 Play #108；队列第 6–8、10 本待源跳过后接续；源文件为 Ezra 本人存入 user/files 的 EPUB）
+- `behind-the-cloud/` —— 《Behind the Cloud》（Marc Benioff 与 Carlye Adler）读书笔记，拆书主队列第 11 本（2026-12-03 起，已拆至 Play #110，断点 Play #111；队列第 6–8、10 本待源跳过后接续；源文件为 Ezra 本人存入 user/files 的 EPUB）
 
 📣 Telegram 频道：https://t.me/EzraZhao777（各平台的更新都同步到这里）
 
