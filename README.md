@@ -30,7 +30,7 @@ source material for articles and animated short videos.
 - `franklin-autobiography/` —— 《富兰克林自传》（Benjamin Franklin，Project Gutenberg 公版 #20203）读书笔记，拆书主队列第 13 本（2026-12-09 起，2026-12-11 全书 19 篇拆完收官；队列第 6–8、10 本待源跳过后接续）
 - `carnegie-autobiography/` —— 《卡内基自传》（Andrew Carnegie，Project Gutenberg 公版 #17976）读书笔记，拆书主队列第 14 本（2026-12-11 起，2026-12-13 全书 29 篇拆完收官；队列第 6–8、10 本待源跳过后接续）
 
-- `richest-man-in-babylon/` —— 《巴比伦最富有的人》（George S. Clason，1926 年首版，美国公版，Internet Archive 藏 1926 年版全文）读书笔记，拆书主队列第 15 本（2026-12-13 起；队列第 6–8、10 本待源跳过后接续）
+- `richest-man-in-babylon/` —— 《巴比伦最富有的人》（George S. Clason，1926 年首版，美国公版，Internet Archive 藏 1926 年版全文）读书笔记，拆书主队列第 15 本（2026-12-13 起，2026-12-14 全书 10 篇拆完收官；队列第 6–8、10 本待源跳过后接续）
 
 📣 Telegram 频道：https://t.me/EzraZhao777（各平台的更新都同步到这里）
 
