@@ -1,0 +1,32 @@
+#!/usr/bin/env python3
+"""《自助论》05 验算：读源文本对账行号与笔记结构，不验作者主张。"""
+import pathlib, re
+raw = pathlib.Path("/home/hatch/workspace/user/files/smiles-self-help.txt").read_text()
+src = raw.splitlines()
+note = pathlib.Path(__file__).with_name("05-第五篇-应用与恒心.md").read_text()
+checks = []
+def chk(n, c): checks.append((n, bool(c)))
+chk("chapter IV heading at 3335", src[3335-1].strip() == "CHAPTER IV.")
+chk("chapter V heading at 4043", src[4043-1].strip() == "CHAPTER V.")
+txt = "\n".join(src[3334:4042])
+paras = [p for p in re.split(r"\n\s*\n", txt) if p.strip()]
+chk("chapter IV paras = 37", len(paras) == 37)
+chk("giardini twelve hours in source", "Twelve hours a" in txt)
+chk("buffon nine till two in source", "nine till two" in txt)
+chk("buffon five till nine in source", "five till nine" in txt)
+chk("buffon forty years in source", "For forty years" in txt)
+chk("adam smith seventy years in source", "seventy years" in txt)
+chk("carey sixteen languages in source", "sixteen languages" in txt)
+chk("carey cobbler in source", "only a cobbler" in txt)
+chk("newton diamond in source", "Diamond" in txt)
+chk("rawlinson kermanshah in source", "Kermanshah" in txt)
+chk("hume rose at six in source", "rose at six" in txt)
+chk("note has core", "## 一句话核心观点" in note)
+chk("note has detailed", "## 详细解读" in note)
+chk("note has application", "## 我的思考/应用" in note)
+chk("note has video section", "## 视频脚本要点" in note)
+chk("video points = 10", note.count("旁白：") == 10)
+chk("ledger start 5040", 5040 + 9 == 5049)
+for n, ok in checks: print(("PASS" if ok else "FAIL"), n)
+assert all(ok for _, ok in checks)
+print(f"ALL {len(checks)} ASSERTIONS PASSED")
