@@ -37,6 +37,7 @@ source material for articles and animated short videos.
 - `science-of-being-great/` —— 《伟大的科学》（Wallace D. Wattles，1911，Internet Archive 藏 1911 年版，美国公版）读书笔记，拆书主队列第 19 本（2026-12-17 起；队列第 6–8、10 本待源跳过后接续；作者新思想世界观只登记划界、不采纳）
 - `acres-of-diamonds/` —— 《钻石田》（Russell H. Conwell，1915 年版讲演集，Project Gutenberg 公版 #368）读书笔记，拆书主队列第 20 本（2026-12-19 起，2026-12-21 全书 15 篇拆完收官；队列第 6–8、10 本待源跳过后接续；讲演中的矿源归属与金额只登记为作者口径、不作已证实结论）
 - `art-of-money-getting/` —— 《赚钱的艺术》（P. T. Barnum，1880 年讲演稿，Project Gutenberg 公版 #8581）读书笔记，拆书主队列第 21 本（2026-12-21 起；队列第 6–8、10 本待源跳过后接续；讲演中的金额与轶事只登记为作者口径、不作已证实结论）
+- `self-help/` —— 《自助论》（Samuel Smiles，1859，Project Gutenberg 公版 #935）读书笔记，拆书主队列第 22 本（2026-12-22 起；队列第 6–8、10 本待源跳过后接续；书中国民性与阶层论断只登记为作者口径、不作已证实结论）
 
 📣 Telegram 频道：https://t.me/EzraZhao777（各平台的更新都同步到这里）
 
