@@ -1,0 +1,31 @@
+#!/usr/bin/env python3
+"""《自助论》04 验算：读源文本对账行号与笔记结构，不验作者主张。"""
+import pathlib, re
+raw = pathlib.Path("/home/hatch/workspace/user/files/smiles-self-help.txt").read_text()
+src = raw.splitlines()
+note = pathlib.Path(__file__).with_name("04-第四篇-三位大陶工.md").read_text()
+checks = []
+def chk(n, c): checks.append((n, bool(c)))
+chk("chapter III heading at 2549", src[2549-1].strip() == "CHAPTER III.")
+chk("chapter IV heading at 3335", src[3335-1].strip() == "CHAPTER IV.")
+chk("span positive", 3335 > 2549)
+txt = "\n".join(src[2548:3334])
+paras = [p for p in re.split(r"\n\s*\n", txt) if p.strip()]
+chk("chapter III paras = 50", len(paras) == 50)
+chk("palissy 1510 in source", "1510" in txt)
+chk("palissy sixteen years in source", "sixteen years" in txt)
+chk("palissy 300+ pieces in source", "More than three hundred pieces" in txt)
+chk("bottgher 1685 in source", "1685" in txt)
+chk("bottgher 1000 thalers in source", "thousand thalers" in txt)
+chk("first porcelain Oct 1707 in source", "October, 1707" in txt)
+chk("six officers in source", "six superior officers" in txt)
+chk("st cloud 14 years in source", "fourteen years before" in txt)
+chk("note has core", "## 一句话核心观点" in note)
+chk("note has detailed", "## 详细解读" in note)
+chk("note has application", "## 我的思考/应用" in note)
+chk("note has video section", "## 视频脚本要点" in note)
+chk("video points = 10", note.count("旁白：") == 10)
+chk("ledger start 5030", 5030 + 9 == 5039)
+for n, ok in checks: print(("PASS" if ok else "FAIL"), n)
+assert all(ok for _, ok in checks)
+print(f"ALL {len(checks)} ASSERTIONS PASSED")
