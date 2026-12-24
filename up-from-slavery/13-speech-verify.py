@@ -1,0 +1,41 @@
+#!/usr/bin/env python3
+"""Verify factual claims in up-from-slavery note 13 (Chapter XIII) against local Gutenberg #2376 text."""
+import pathlib
+src = pathlib.Path.home() / "workspace/user/files/sources/up-from-slavery.txt"
+text = src.read_text(encoding="utf-8", errors="replace")
+lines = text.splitlines()
+checks = []
+def ck(name, cond):
+    checks.append((name, bool(cond))); print(("PASS" if cond else "FAIL"), name)
+ck("line 4450 is Chapter XIII heading", lines[4449].strip() == "Chapter XIII.")
+ck("line 4451 title Two Thousand Miles", lines[4450].strip() == "Two Thousand Miles For A Five-Minute Speech")
+ck("line 4889 is Chapter XIV heading", lines[4888].strip() == "Chapter XIV.")
+ch = "\n".join(lines[4449:4888])
+flat = " ".join(ch.split())
+ck("night school 1884 dozen ten hours two hours treasury day school", "1884 we established a night-school" in flat and "dozen students" in flat and "work for ten hours" in flat and "two hours during the evening" in flat and "treasury" in flat)
+ck("457 students backbone test brick-yard laundry", "four hundred and" in flat and "fifty-seven students enrolled" in flat and "test the backbone" in flat and "brick-yard" in flat and "laundry" in flat)
+ck("day school four days academic two days trade three summer months no money exempt manual labour", "four days in a week" in flat and "three summer months" in flat and "No student, no matter how" in flat and "manual labour" in flat)
+ck("undenominational thoroughly Christian preaching prayer Sunday-school Endeavour YMCA", "strictly undenominational" in flat and "thoroughly Christian" in flat and "Sunday-school" in flat and "Christian Endeavour Society" in flat)
+ck("davidson married 1885 died 1889 four years eight years two boys brickmaker", "In 1885, Miss Olivia Davidson" in flat and "four years of happy married life" in flat and "eight years of hard" in flat and "Booker Taliaferro and Ernest Davidson" in flat and "brick-maker" in flat)
+ck("bicknell national educational madison wis beginning speaking career", "Thomas W. Bicknell" in flat and "Madison, Wis" in flat and "National" in flat and "Educational Association" in flat)
+ck("madison four thousand alabama tuskegee no abuse credit white teacher paper", "four thousand persons" in flat and "no word of abuse" in flat and "credit" in flat and "local paper" in flat)
+ck("north south same words criticise south in south not boston", "public address in the" in flat and "North that I would not be willing to say in the South" in flat and "place to criticise the South" in flat and "not in Boston" in flat)
+ck("madison policy bring together vote community thousand miles undeniable value common uncommon", "bring them together" in flat and "thousand miles away" in flat and "undeniable" in flat and "value to the community" in flat and "common thing in an" in flat and "uncommon manner" in flat)
+ck("sweet potatoes 266 vs 49 chemistry white farmers respected", "hundred and sixty-six bushels of sweet potatoes" in flat and "forty-nine" in flat and "bushels to the acre" in flat and "chemistry of the soil" in flat and "white farmers" in flat)
+ck("pity oppressor railroad train progress", "I pity the individual" in flat and "railroad train" in flat and "stop the progress" in flat)
+ck("atlanta 1893 christian workers boston thirty minutes five minutes two thousand friendly papers", "1893" in flat and "Christian Workers" in flat and "Atlanta, Ga" in flat and "thirty minutes before" in flat and "confine my address to five minutes" in flat and "two thousand people" in flat and "Atlanta papers" in flat)
+ck("1895 sep 18 exposition five-minute prime cause spring telegram washington congress", "September 18, 1895" in flat and "prime cause" in flat and "spring of 1895" in flat and "telegram" in flat and "committee of Congress" in flat)
+ck("committee twenty-five georgia grant gaines last speaker mayor", "twenty-five of the most" in flat and "Bishop Grant, Bishop Gaines" in flat and "last on the list of speakers" in flat and "Mayor" in flat)
+ck("speech 15-20 min ballot property industry skill economy intelligence character bill passed", "fifteen or twenty minutes" in flat and "back of the ballot" in flat and "property," in flat and "industry, skill, economy, intelligence, and character" in flat and "bill passed Congress" in flat and "unanimous in making a favourable report" in flat)
+ck("negro building designed erected negro mechanics penn lynchburg hampton tuskegee exhibits southern whites surprised", "Negro Building" in flat and "designed and erected wholly by Negro mechanics" in flat and "I. Garland Penn" in flat and "Lynchburg, Va" in flat and "Hampton" in flat and "Tuskegee Institute" in flat)
+ck("board voted invite black man unanimously ask me first time same platform former owners", "voted to" in flat and "invite a black man" in flat and "first time in the entire history of the" in flat and "same platform" in flat and "former owners might be present" in flat)
+ck("no intimation what say one sentence blast exposition years similar invitation", "not one word of intimation" in flat and "by one sentence I could have blasted" in flat and "similar invitation being extended" in flat)
+ck("mrs washington approved sep 16 teachers read sep 17 three children gallows farmer tight place", "Mrs. Washington" in flat and "sixteenth of September" in flat and "September 17" in flat and "three children" in flat and "gallows" in flat and "tight place" in flat)
+ck("old coloured man train dats de man packed atlanta little sleep kneel blessing rule", "Dat" in flat and "gwine to make a speech" in flat and "did not sleep much" in flat and "kneeled down" in flat and "asking the blessing of God" in flat and "never to go before an" in flat)
+ck("especial preparation each audience heart procession three hours hot thousands outside", "especial preparation for each separate address" in flat and "three hours in reaching" in flat and "thousands outside" in flat and "packed with humanity" in flat)
+ck("curiosity fool of myself told you so baldwin southern railroad walked outside", "make a" in flat and "fool of myself" in flat and "told you so" in flat and "William H. Baldwin, Jr" in flat and "Southern Railroad" in flat and "walked back and forth" in flat)
+ck("arithmetic sweet potato ratio 266/49", round(266/49,1)==5.4)
+ck("arithmetic night school growth 457/12", round(457/12,1)==38.1)
+failed=[n for n,ok in checks if not ok]
+print(f"\n{len(checks)-len(failed)}/{len(checks)} passed")
+raise SystemExit(1 if failed else 0)
