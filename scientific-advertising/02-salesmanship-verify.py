@@ -1,0 +1,42 @@
+#!/usr/bin/env python3
+"""Verify factual claims in scientific-advertising note 02 (Chapter 2) against local IA text."""
+import pathlib
+src = pathlib.Path.home() / "workspace/user/files/sources/scientific-advertising.txt"
+text = src.read_text(encoding="utf-8", errors="replace")
+lines = text.splitlines()
+checks = []
+def ck(name, cond):
+    checks.append((name, bool(cond))); print(("PASS" if cond else "FAIL"), name)
+ck("line 391 is Chapter 2 heading", lines[390].strip() == "Chapter 2")
+ck("line 700 is Chapter 3 heading", lines[699].strip() == "Chapter 3")
+ck("chapter 2 title Just Salesmanship", "Just Salesmanship" in "\n".join(lines[390:410]))
+ck("chapter 3 title Offer Service", "Offer Service" in "\n".join(lines[699:720]))
+ch = "\n".join(lines[390:699])
+flat = " ".join(ch.split())
+ck("advertising is salesmanship principles like causes", "Advertising is salesmanship" in flat and "principles of salesmanship" in flat)
+ck("only purpose make sales profitable by actual sales", "only purpose of" in flat and "advertising is to make sales" in flat and "profitable or unprofitable according to its actual sales" in flat)
+ck("not general effect not keep name not aid other salesmen", "not for general effect" in flat and "keep your" in flat and "name before the people" in flat)
+ck("treat as salesman justify compare cost result no excuses", "Treat it as a salesman" in flat and "Force it to justify itself" in flat and "Figure its cost and" in flat)
+ck("multiplied salesmanship thousands vs one ten dollars per word super-salesman", "multiplied salesmanship" in flat and "appeal to thousands" in flat and "$10 per word" in flat and "super-salesman" in flat)
+ck("mistake thousand times mediocre affects all trade", "thousand times as much" in flat and "Mediocre advertising affects all of your trade" in flat)
+ck("literary qualifications oratory fine writing disadvantage reveal hook resistance", "Literary qualifications" in flat and "fine writing is a distinct disadvantage" in flat and "reveal the hook" in flat)
+ck("fine talkers rarely good salesmen fear over-influence merit", "Fine talkers are rarely good salesmen" in flat)
+ck("successful salesmen plain sincere know customers and lines", "plain and sincere" in flat and "know their customers" in flat)
+ck("graduate salesmen house-to-house canvassers grammar rhetoric convince", "graduate salesmen" in flat and "house-to-" in flat and "canvassers" in flat and "nothing of rhetoric" in flat)
+ck("would this help a salesman sell the goods face to face avoids mistakes show off", "Would this help a salesman sell the goods" in flat and "avoids countless" in flat or ("Would this help a salesman sell the goods" in flat and "show off" in flat))
+ck("slogans clever conceits personal salesmanship impress", "slogans" in flat and "clever conceits" in flat)
+ck("be very brief handicap readers interested no one reads ads for amusement enough to get action", "Be very brief" in flat and "No one reads ads for amusement" in flat and "enough to get action" in flat)
+ck("large type loud voices 8-point type magazines newspapers multiplies cost loud blatant", "loud voices" in flat and "8-point type" in flat and "multiplies the cost" in flat)
+ck("queer unusual distinctive normal ways far better impression", "queer and unusual" in flat and "normal ways make a far better impression" in flat)
+ck("dressy ads poorly dressed excellent salesmen over-dress fault", "poorly-" in flat and "excellent salesmen" in flat and "Over-dress in either is a fault" in flat)
+ck("salesmen standards not amusement ads not entertain applause performers", "salesmen's standards, not by amusement standards" in flat and "seek applause" in flat)
+ck("typical buyer face-to-face level best", "typical buyer" in flat and "face-to-face" in flat)
+ck("not mass blurred typical individual money spending serious dont boast dont show off", "Don't think of people in the mass" in flat and "Money spending is a serious matter" in flat and "Don't boast" in flat)
+ck("weeks house to house reactions hundreds interviews", "weeks on one article, selling from house to house" in flat and "interview hundreds of possible customers" in flat)
+ck("questionnaires responsive chords guesswork very expensive", "questionnaires" in flat and "Guesswork is very expensive" in flat)
+ck("maker manufacturing dealer astray interests not theirs consumer buyer position", "studies the consumer" in flat and "place himself in the position of the buyer" in flat)
+ck("no more important chapter sell what they do not want lack salesmanship please seller buyer forgotten", "no more important chapter" in flat and "sell people what they do not want" in flat and "written to please the seller" in flat and "interests of the buyer are forgotten" in flat)
+ck("author hopkins title in source head", "Claude C. Hopkins" in text and "Scientific" in "\n".join(lines[:40]))
+failed = [n for n, ok in checks if not ok]
+print(f"\n{len(checks)-len(failed)}/{len(checks)} passed")
+raise SystemExit(1 if failed else 0)
