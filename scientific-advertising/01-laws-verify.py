@@ -1,0 +1,40 @@
+#!/usr/bin/env python3
+"""Verify factual claims in scientific-advertising note 01 (Chapter 1) against local IA text."""
+import pathlib
+src = pathlib.Path.home() / "workspace/user/files/sources/scientific-advertising.txt"
+text = src.read_text(encoding="utf-8", errors="replace")
+lines = text.splitlines()
+checks = []
+def ck(name, cond):
+    checks.append((name, bool(cond))); print(("PASS" if cond else "FAIL"), name)
+ck("line 43 is Chapter 1 heading", lines[42].strip() == "Chapter 1")
+ck("line 391 is Chapter 2 heading", lines[390].strip() == "Chapter 2")
+ck("chapter 1 title How Advertising Laws Are Established", "How Advertising Laws Are" in "\n".join(lines[42:60]) and "Established" in "\n".join(lines[42:60]))
+ch = "\n".join(lines[42:390])
+flat = " ".join(ch.split())
+ck("science fixed principles reasonably exact causes effects analyzed", "status of a science" in flat and "fixed principles" in flat and "reasonably exact" in flat)
+ck("gamble safest business ventures", "once a gamble" in flat and "safest business ventures" in flat)
+ck("not theories opinions well-proved principles textbook guide weighed denote uncertainty", "not with theories and" in flat and "well-proved principles" in flat and "text book for students" in flat and "denote them" in flat)
+ck("agencies hundreds campaigns thousands plans results watched recorded no lessons lost", "hundreds of campaigns" in flat and "thousands of plans and ideas" in flat and "no lessons have been lost" in flat)
+ck("records remain storehouses decades", "records and ideas behind them" in flat and "storehouses of advertising" in flat)
+ck("clearing house merchandising selling question answered by many experiences", "clearing house" in flat and "merchandising" in flat and "accurately answered by many" in flat)
+ck("charted compass shortest safest cheapest", "Every course is charted" in flat and "shortest, safest, cheapest" in flat)
+ck("keyed traced coupons compare record invariably best fixed principle", "keyed advertising" in flat and "traced returns" in flat and "coupons" in flat and "invariably proves best" in flat and "fixed principle" in flat)
+ck("mail order fraction of a penny cost per reply cost per dollar sale exactness", "fraction of a penny" in flat and "cost per reply" in flat and "cost per dollar of sale" in flat)
+ck("compare headlines settings sizes arguments pictures one per cent no guesswork", "Headlines, settings, sizes, arguments and pictures are compared" in flat and "one per cent" in flat and "no guesswork is permitted" in flat)
+ck("town vs town scores methods cost of sales", "compare one town with another" in flat and "measured by cost of sales" in flat)
+ck("coupon sample book free package worthless replies cost per customer final", "offer a sample, a book, a free package" in flat and "worthless replies" in flat and "cost per customer" in flat)
+ck("hundreds of lines thousands of separate ads multitudinous traced returns", "hundreds of different lines" in flat and "thousands of separate ads" in flat and "multitudinous traced returns" in flat)
+ck("particular lines vs all lines universal never depart unvarying laws", "particular lines" in flat and "apply to all lines" in flat and "unvarying laws" in flat)
+ck("technic basic essential lack fundamentals law unto himself locomotive columbus", "basic essential" in flat and "law unto himself" in flat and "modern locomotive" in flat and "Columbus" in flat)
+ck("whims fancies wrecks unrecorded same rocks and shoals", "whims and fancies" in flat and "Wrecks were unrecorded" in flat or ("wrecks were unrecorded" in flat.lower() and "same rocks and shoals" in flat))
+ck("uncertainties people and products not methods idiosyncrasies find out quickly", "uncertainties pertain to people and to products, not to methods" in flat and "idiosyncrasies" in flat and "find out very quickly" in flat)
+ck("failures not disasters losses trifling", "failures are not disasters" in flat and "Losses, when they occur, are but trifling" in flat)
+ck("flourished volume prestige perils eliminated gamble science conservative", "multiplied in volume, in prestige" in flat and "perils have been almost eliminated" in flat and "conservative business" in flat)
+ck("gravitation immutable laws success rarity", "law of gravitation" in flat and "Success is a rarity" in flat)
+ck("no two campaigns identical individuality essential imitation groundwork only", "No two advertising campaigns are ever" in flat and "Individuality is an essential" in flat and "groundwork only" in flat)
+ck("safest surest ventures thousands successes need it accidental was so not so now", "safest, surest ventures" in flat and "Thousands of conspicuous successes" in flat and "somewhat accidental" in flat)
+ck("author hopkins title in source head", "Claude C. Hopkins" in text and "Scientific" in "\n".join(lines[:40]))
+failed = [n for n, ok in checks if not ok]
+print(f"\n{len(checks)-len(failed)}/{len(checks)} passed")
+raise SystemExit(1 if failed else 0)
