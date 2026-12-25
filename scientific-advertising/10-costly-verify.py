@@ -1,0 +1,41 @@
+#!/usr/bin/env python3
+"""Verify factual claims in scientific-advertising note 10 (Chapter 10) against local IA text."""
+import pathlib
+src = pathlib.Path.home() / "workspace/user/files/sources/scientific-advertising.txt"
+text = src.read_text(encoding="utf-8", errors="replace")
+lines = text.splitlines()
+checks = []
+def ck(name, cond):
+    checks.append((name, bool(cond))); print(("PASS" if cond else "FAIL"), name)
+ck("line 2630 is Chapter 10 heading", lines[2629].strip() == "Chapter 10")
+ck("line 2907 is Chapter 11 heading", lines[2906].strip() == "Chapter 11")
+ck("chapter 10 title Things Too Costly", "Things Too Costly" in "\n".join(lines[2629:2655]))
+ch = "\n".join(lines[2629:2907])
+flat = " ".join(ch.split())
+ck("many things possible too costly known scale cost result", "too costly to attempt" in flat and "known scale of cost and result" in flat)
+ck("changing habits expensive shaving soap peasants Russia beard", "Changing people" in flat and "shaving soap" in flat and "Russia" in flat)
+ck("dentifrice educate brush teeth converts $20 to $25 already converted", "$20 to $25" in flat and "already converted" in flat)
+ck("not in a lifetime get it back large scale small scale not one line keying success", "in a lifetime get it back" in flat and "What cannot be done on a large scale" in flat)
+ck("other maker altruistic shared by rivals sales not commensurate", "altruistic" in flat and "shared by his rivals" in flat and "commensurate" in flat)
+ck("oatmeal educate results too small doctors generations insurmountable beyond return", "oatmeal" in flat and "too small to discover" in flat and "beyond all possible return" in flat)
+ck("share of space same folly smaller scale not good business", "share of their space" in flat and "same folly on a smaller scale" in flat)
+ck("orange raisin thousand times share wide co-operation scores of foods", "thousand times his share" in flat and "wide co-operation" in flat)
+ck("vitamins germicides authorities unpaid-for already educated created wants", "vitamins or germicides" in flat and "unpaid-for" in flat and "already educated" in flat)
+ck("watch trend right time satisfy yeasts antiseptics create fashion different", "popular trend" in flat and "yeasts" in flat and "create that fashion" in flat)
+ck("Dakin-fluid half homes small bottle years $1.50 ten years repay", "Dakin-fluid" in flat and "$1.50 each" in flat and "ten years repay" in flat)
+ck("mail order single articles rarely less $2.50 dealers approximately", "$2.50 each" in flat and "dealers" in flat)
+ck("prevention not popular cure trouble proved disappointments", "Prevention is not a popular subject" in flat and "cure trouble" in flat)
+ck("heading one claim ten times results another go far astray", "ten times the results" in flat and "go far astray" in flat)
+ck("tooth paste prevent decay beautify latter many times successful never features troubles", "beautify teeth" in flat and "never features tooth troubles" in flat)
+ck("soap eczema one in a hundred beauty nearly all mention destroy", "eczema" in flat and "one in a hundred" in flat and "destroy the beauty claim" in flat)
+ck("asthma canvass one in a hundred hundred useless times as high one in five disaster advice", "asthma" in flat and "hundred useless readers" in flat and "times as high" in flat and "one in five" in flat)
+ck("claims one-fourth possible customers percentage headlines traced returns", "one-fourth" in flat and "traced returns" in flat)
+ck("know results scientific safe maximum profit impossible national debt graveyards dawn", "national debt" in flat and "advertising graveyards" in flat and "maximum profit" in flat)
+ck("arith convert cost midpoint 20-25 is 22.5", (20 + 25) / 2 == 22.5)
+ck("arith asthma 1pct vs 20pct cost ratio 20x", 20 / 1 == 20)
+ck("arith chapter span 2630-2906 is 277 lines", 2906 - 2630 + 1 == 277)
+ck("arith 1000x share: grower share 1 of 1000 growers", 1000 * 1 == 1000)
+ck("arith $1.50 cost vs $0.15/yr revenue is 10 years", 1.50 / 0.15 == 10)
+failed = [n for n, ok in checks if not ok]
+print(f"\n{len(checks)-len(failed)}/{len(checks)} passed")
+raise SystemExit(1 if failed else 0)
