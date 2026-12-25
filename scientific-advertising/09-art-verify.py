@@ -1,0 +1,41 @@
+#!/usr/bin/env python3
+"""Verify factual claims in scientific-advertising note 09 (Chapter 9) against local IA text."""
+import pathlib
+src = pathlib.Path.home() / "workspace/user/files/sources/scientific-advertising.txt"
+text = src.read_text(encoding="utf-8", errors="replace")
+lines = text.splitlines()
+checks = []
+def ck(name, cond):
+    checks.append((name, bool(cond))); print(("PASS" if cond else "FAIL"), name)
+ck("line 2347 is Chapter 9 heading", lines[2346].strip() == "Chapter 9")
+ck("line 2630 is Chapter 10 heading", lines[2629].strip() == "Chapter 10")
+ck("chapter 9 title Art In Advertising", "Art In Advertising" in "\n".join(lines[2346:2370]))
+ch = "\n".join(lines[2346:2630])
+flat = " ".join(ch.split())
+ck("pictures expensive space one-third to one-half staked", "very expensive" in flat and "one-third to one-half" in flat)
+ck("not merely interesting attract attention decorate not please hoi-polloi money-spending restricted minority", "merely because they" in flat and "hoi-polloi" in flat and "money-spending" in flat and "restricted minority" in flat)
+ck("only attract who may profit better selling argument than type", "may profit" in flat and "better selling argument than the same amount of space set in type" in flat)
+ck("mail order science large small omit none expensive artwork results", "down to a science" in flat and "none of them uses expensive art" in flat and "made apparent by results" in flat)
+ck("Arrow Collars clothing men envied surroundings coveted desired positions", "Arrow Collars" in flat and "whom others envy" in flat and "surroundings" in flat and "desired" in flat)
+ck("correspondence schools high positions upward steps", "correspondence schools" in flat and "high positions" in flat)
+ck("beauty women admired fascinated man desire beauty because of men", "beauty articles" in flat and "fascinated" in flat and "because of men" in flat)
+ck("not eccentric frivolity clown never joke business home", "should not be eccentric" in flat and "patronize a clown" in flat and "never joke" in flat)
+ck("fools cap ruin selling eccentric takes attention headline overshadow", "cap. But he" in flat and "ruin his selling prospects" in flat and "takes" in flat and "headline" in flat and "you kill it" in flat)
+ck("salesman conspicuous clothes sane thrifty despise be normal confidence", "conspicuous" in flat and "sane" in flat and "despise him" in flat and "Be normal" in flat)
+ck("generalities cannot be applied each line studied by itself", "Generalities cannot be applied to art" in flat and "studied by itself" in flat)
+ck("picture must help sell more than anything else in like space", "must help sell the goods" in flat and "like space" in flat)
+ck("Puffed Grains pictures most effective curiosity no figure drawings compare", "Puffed Grains" in flat and "most effective" in flat and "awake" in flat and "curiosity" in flat)
+ck("other pictures total loss compared results", "total loss" in flat and "compared results" in flat)
+ck("fine art up to 2000 per drawing space expensive judges too small mail order class", "$2,000 per drawing" in flat and "art education" in flat and "too small to" in flat)
+ck("good art pays as well as mediocre prep small vs insertion", "good art pays as well as mediocre" in flat and "cost of insertion" in flat)
+ck("new picture vs repeat repetition economy new customers remember", "repetition is an" in flat and "economy" in flat and "new customers always" in flat)
+ck("color not generally oranges desserts color pays actual exhibition", "Not generally" in flat and "oranges, desserts" in flat and "actual" in flat and "exhibition" in flat)
+ck("color amuse attract many times not secure hearing wanted", "many times as many people" in flat and "not secure a" in flat)
+ck("general rule do nothing merely interest amuse attract cheapest way", "Do nothing to merely" in flat and "cheapest possible way" in flat)
+ck("minor economies cut results in two multiply shed palace maximum results", "cut all your results in two" in flat and "shed" in flat and "palace" in flat and "maximum results" in flat)
+ck("arith one-third to one-half of 1200 is 400 to 600", 1200//3 == 400 and 1200//2 == 600)
+ck("arith chapter span 2347-2629 is 283 lines", 2629 - 2347 + 1 == 283)
+ck("arith 2000 drawing vs 20000 insertion is 10 percent", 2000 / 20000 == 0.1)
+failed = [n for n, ok in checks if not ok]
+print(f"\n{len(checks)-len(failed)}/{len(checks)} passed")
+raise SystemExit(1 if failed else 0)
