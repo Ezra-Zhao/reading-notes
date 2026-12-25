@@ -1,0 +1,42 @@
+#!/usr/bin/env python3
+"""Verify factual claims in scientific-advertising note 07 (Chapter 7) against local IA text."""
+import pathlib
+src = pathlib.Path.home() / "workspace/user/files/sources/scientific-advertising.txt"
+text = src.read_text(encoding="utf-8", errors="replace")
+lines = text.splitlines()
+checks = []
+def ck(name, cond):
+    checks.append((name, bool(cond))); print(("PASS" if cond else "FAIL"), name)
+ck("line 1885 is Chapter 7 heading", lines[1884].strip() == "Chapter 7")
+ck("line 2113 is Chapter 8 heading", lines[2112].strip() == "Chapter 8")
+ck("chapter 7 title Being Specific", "Being Specific" in "\n".join(lines[1884:1905]))
+ch = "\n".join(lines[1884:2113])
+flat = " ".join(ch.split())
+ck("platitudes roll off like water from a duck no impression", "roll off the human" in flat and "water from a duck" in flat and "no" in flat and "impression whatever" in flat)
+ck("best in world lowest prices claiming expected damaging exaggeration discount all", "Best in the world" in flat and "Lowest prices in existence" in flat and "claiming the expected" in flat and "discount all the statements" in flat)
+ck("license in selling talk like poetry supreme in quality superlatives count little caution", "license in selling talk" in flat and "Supreme in quality" in flat and "count for little" in flat and "taken with some caution" in flat)
+ck("specific claim truth or lie not expect lie definite accepted figures not discounted full weight", "specific claim is either" in flat and "telling the truth or a lie" in flat and "definite statement is usually accepted" in flat and "not generally discounted" in flat and "full weight and effect" in flat)
+ck("tungsten lamp three and one-third times light tests comparisons", "tungsten lamp" in flat and "three and one-third" in flat and "times the light" in flat and "made" in flat and "tests and comparisons" in flat)
+ck("dealer prices reduced vs reduced 25 percent full value", "prices have been reduced" in flat and "reduced 25 percent" in flat and "full value of his announcement" in flat)
+ck("mail order clothing lowest prices america copied guarantee undersell commonplace", "women's clothing" in flat and "Lowest prices in America" in flat and "guaranteed to undersell" in flat and "became commonplace" in flat)
+ck("net profit 3 percent definite impressive volume minimum sensational increase next year", "net profit is 3 percent" in flat and "definite" in flat and "statement and it proved very impressive" in flat and "prices" in flat and "must be minimum" in flat and "sensational increase" in flat)
+ck("auto profit 9 percent hidden costs 1500 car 735 great success", "profit is 9 percent" in flat and "$1,500 car" in flat and "$735" in flat and "great success" in flat)
+ck("shaving soap abundant lather claims equal chance new maker difficult field", "Abundant" in flat and "lather" in flat and "Does not dry on the face" in flat and "tremendously difficult field" in flat)
+ck("lather 250 times softens one minute creamy ten minutes 130 formulas quicker greater success", "Multiplies itself in lather 250 times" in flat and "Softens" in flat and "beard in one minute" in flat and "ten minutes on the face" in flat and "130 formulas" in flat and "quicker and" in flat and "greater success" in flat)
+ck("safety razor 78-second shave definite tests sensational advance", "78-second" in flat and "That was definite" in flat and "sensational advance" in flat)
+ck("beers pure no impression bigger type bigger folly millions spent platitude", "all beers were advertised as" in flat and "Pure" in flat and "made no impression" in flat and "bigger the folly" in flat and "millions had been" in flat and "spent to impress a platitude" in flat)
+ck("brewer plate glass filtered air wood pulp filter bottles washed four times 4000 feet 1018 experiments mother cell", "plate glass room" in flat and "filtered air" in flat and "white wood pulp" in flat and "washed four times by machinery" in flat and "4,000 feet" in flat and "1,018 experiments" in flat and "mother cell" in flat)
+ck("claims any brewer could make essentials first to tell greatest success beer advertising", "any brewer might have" in flat and "mere essentials" in flat and "first to tell the people" in flat and "greatest success" in flat and "beer" in flat)
+ck("used world over elastic vs 52 nations", "Used the world over" in flat and "52" in flat and "nations" in flat)
+ck("statement same room definite many times effective claim worth making most impressive way", "take as much room" in flat and "many times as effective" in flat and "most impressive way" in flat)
+ck("salesmanship in print expensive every word 10 dollars millions enormous cost weight important", "very expensive" in flat and "$10 to insert" in flat and "talking to millions at enormous cost" in flat and "weight of your claims is important" in flat)
+ck("no generality weight how do you do no intention health specific claims taken at value", "No generality has any weight" in flat and "How do you do" in flat and "no intention" in flat and "specific claims" in flat and "taken at their value" in flat)
+# arithmetic checks (computed, not quoted)
+ck("arith tungsten 3 1/3 = 10/3 approx 3.333", abs(3 + 1/3 - 10/3) < 1e-9)
+ck("arith hidden costs 735 of 1500 = 49 percent", 735 / 1500 == 0.49)
+ck("arith visible remainder 1500-735=765", 1500 - 735 == 765)
+ck("arith 78 seconds = 1 min 18 sec", 78 == 60 + 18)
+ck("arith 4000 feet approx 1219.2 m", abs(4000 * 0.3048 - 1219.2) < 1e-6)
+failed = [n for n, ok in checks if not ok]
+print(f"\n{len(checks)-len(failed)}/{len(checks)} passed")
+raise SystemExit(1 if failed else 0)
