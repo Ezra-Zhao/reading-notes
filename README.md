@@ -41,6 +41,7 @@ source material for articles and animated short videos.
 - `up-from-slavery/` —— 《从奴隶到大师》（Booker T. Washington，1901，Project Gutenberg 公版 #2376）读书笔记，拆书主队列第 23 本（2026-12-23 起，2026-12-24 全书 17 篇拆完收官；队列第 6–8、10 本待源跳过后接续）
 - `scientific-advertising/` —— 《科学广告》（Claude C. Hopkins，1923，Internet Archive 藏本全文，美国公版）读书笔记，拆书主队列第 24 本（2026-12-24 起；队列第 6–8、10 本待源跳过后接续；作者全称判语只登记为作者口径、不作已证实结论）
 - `self-made-merchant/` —— 《白手起家商人给儿子的信》（George Horace Lorimer，1902，Project Gutenberg 公版 #21959）读书笔记，拆书主队列第 25 本（2026-12-28 起；队列第 6–8、10 本待源跳过后接续；书信体虚构人物与轶事只登记为作者口径、不作真实个案引用）
+- `how-to-live-on-24-hours/` —— 《如何度过每天二十四小时》（Arnold Bennett，1908，Project Gutenberg 公版 #2274）读书笔记，拆书主队列第 26 本（2026-12-30 起；队列第 6–8、10 本待源跳过后接续；作者睡眠诸说只登记划界、不作健康建议）
 
 📣 Telegram 频道：https://t.me/EzraZhao777（各平台的更新都同步到这里）
 
