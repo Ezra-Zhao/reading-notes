@@ -42,6 +42,7 @@ source material for articles and animated short videos.
 - `scientific-advertising/` —— 《科学广告》（Claude C. Hopkins，1923，Internet Archive 藏本全文，美国公版）读书笔记，拆书主队列第 24 本（2026-12-24 起；队列第 6–8、10 本待源跳过后接续；作者全称判语只登记为作者口径、不作已证实结论）
 - `self-made-merchant/` —— 《白手起家商人给儿子的信》（George Horace Lorimer，1902，Project Gutenberg 公版 #21959）读书笔记，拆书主队列第 25 本（2026-12-28 起；队列第 6–8、10 本待源跳过后接续；书信体虚构人物与轶事只登记为作者口径、不作真实个案引用）
 - `how-to-live-on-24-hours/` —— 《如何度过每天二十四小时》（Arnold Bennett，1908，Project Gutenberg 公版 #2274）读书笔记，拆书主队列第 26 本（2026-12-30 起；队列第 6–8、10 本待源跳过后接续；作者睡眠诸说只登记划界、不作健康建议）
+- `pushing-to-the-front/` —— 《奋力向前》（Orison Swett Marden，1894 年初版、1911 年修订增订版，Project Gutenberg 公版 #21291）读书笔记，拆书主队列第 27 本（2026-12-31 起；队列第 6–8、10 本待源跳过后接续；作者与出版者的期望决定论只登记划界、不采纳）
 
 📣 Telegram 频道：https://t.me/EzraZhao777（各平台的更新都同步到这里）
 
